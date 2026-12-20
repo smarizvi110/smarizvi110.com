@@ -221,8 +221,8 @@
             later work on how much a sender should commit.</li>
           <li>Modelled the sender as a credit-based shaper and showed a per-class delay bound under stated assumptions
             and non-starvation while the connection keeps making progress.</li>
-          <li>In mixed traffic, 0 of 300 critical messages met their deadline under FIFO and 300 of 300 with explicit
-            ordering; two parallel connections still won on the critical tail by four to eight times, which I traced to
+          <li>In mixed traffic, FIFO delivered 0 of 300 critical messages during the run and explicit ordering delivered
+            all 300; under cross-traffic, two parallel connections still won on the critical tail by four to eight times, which I traced to
             three structural limits (shared ordering, shared congestion control and one network-visible identity) and a
             QUIC escape for the first. Also tested under outages timed to Starlink’s handover cadence. <a
               class="inline-nowrap" href="https://arxiv.org/abs/2606.16924" rel="noopener noreferrer"
@@ -231,14 +231,15 @@
         <h4 class="research-subhead">QUIC Testbed — Commitment, Path Choice and Allocation</h4>
         <ul>
           <li>Built a deterministic QUIC testbed (Rust/quiche, Shadow) with receiver-verified usefulness; found and
-            patched a quiche 0.30 reset bug (fixed upstream in 0.30.1) and reran every affected study.</li>
+            patched a quiche 0.30 reset bug (fixed upstream in 0.30.1), later corrected further ways its sender departs
+            from the standard, and reran the affected studies.</li>
           <li>Showed that how much data a sender keeps committed can decide whether time-critical updates stay useful:
-            84–89% useful at 16 KiB against 7–17% at 64 KiB in 48 runs, then tested in about 310 more runs with
+            on average 82–87% useful at 16 KiB against 2–4% at 64 KiB in 48 runs, then tested in about 310 more runs with
             predictions written down before each run, including those that failed.</li>
-          <li>Found that a shorter path can deliver fewer useful updates at the same load (40% against 81%), which
+          <li>Found that a shorter path can deliver fewer useful updates at the same load (11% against 77%), which
             calibrated flow models miss; implemented load-aware LEO ground-station assignment on Hypatia Starlink
             geometry to test what this means for allocation.</li>
-          <li>Measured dependency-aware commitment (updates lost per change cut from 0.71 to 0.08) and commitment caps in
+          <li>Measured dependency-aware commitment (removed the extra loss at each configuration change, 0.45 updates on average) and commitment caps in
             MOQT-style video delivery.</li>
         </ul>
         <h4 class="research-subhead">Scheduling Theory and Wireless GPU Analysis</h4>
@@ -246,7 +247,7 @@
           <li>Showed, with AI-assisted proofs checked in Lean, when an online scheduler can stay competitive if
             overrunning a bottleneck cuts its capacity.</li>
           <li>Decomposed the two-client slowdown in the WiCi wireless-GPU report and emulated GPU sharing on an RTX 3080,
-            finding that most of the per-request loss lies outside the GPU.</li>
+            finding that most of the per-request loss seems to lie outside the GPU.</li>
         </ul>
       </article>
       <article class="timeline-item">
