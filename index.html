@@ -234,7 +234,7 @@
             patched a quiche 0.30 reset bug (fixed upstream in 0.30.1), later corrected further ways its sender departs
             from the standard, and reran the affected studies.</li>
           <li>Showed that how much data a sender keeps committed can decide whether time-critical updates stay useful:
-            on average 82–87% useful at 16 KiB against 2–4% at 64 KiB in 48 runs, then tested in about 310 more runs with
+            on average 82–87% useful at 16 KiB against 3–4% at 64 KiB in 48 runs, then tested in about 310 more runs with
             predictions written down before each run, including those that failed.</li>
           <li>Found that a shorter path can deliver fewer useful updates at the same load (11% against 77% at load 0.8), which
             calibrated flow models miss; implemented load-aware LEO ground-station assignment on Hypatia Starlink
