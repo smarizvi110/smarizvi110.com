@@ -17,6 +17,13 @@
       fill: #C04040;
       letter-spacing: 0.5px;
     }
+    .scope {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      fill: #666666;
+      letter-spacing: 0.3px;
+    }
     .footer-text {
       font-family: 'Inter', -apple-system, sans-serif;
       font-size: 20px;
@@ -43,25 +50,28 @@
       <stop offset="100%" stop-color="#D4D4D2" stop-opacity="0" />
     </linearGradient>
 
-    <!-- AI Data Flow Gradients (Muted Carmine Red) -->
-    <linearGradient id="flowRed1" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0%" stop-color="#C04040" stop-opacity="0" />
-      <stop offset="35%" stop-color="#C04040" stop-opacity="0.6" />
-      <stop offset="70%" stop-color="#C04040" stop-opacity="0.9" />
-      <stop offset="100%" stop-color="#C04040" stop-opacity="0.1" />
+    <!-- Urgent data path (Muted Carmine Red) -->
+    <linearGradient id="flowRed" gradientUnits="userSpaceOnUse" x1="1500" y1="680" x2="1800" y2="560">
+      <stop offset="0%" stop-color="#C04040" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#C04040" stop-opacity="1" />
     </linearGradient>
 
-    <linearGradient id="flowRed2" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#C04040" stop-opacity="0" />
-      <stop offset="50%" stop-color="#C04040" stop-opacity="0.5" />
-      <stop offset="100%" stop-color="#C04040" stop-opacity="0" />
+    <!-- Orbit and queue lanes fading into the empty left space -->
+    <linearGradient id="orbitFade" gradientUnits="userSpaceOnUse" x1="720" y1="0" x2="1150" y2="0">
+      <stop offset="0%" stop-color="#C4C4C2" stop-opacity="0" />
+      <stop offset="100%" stop-color="#C4C4C2" stop-opacity="1" />
     </linearGradient>
-
-    <linearGradient id="flowRed3" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#C04040" stop-opacity="0" />
-      <stop offset="60%" stop-color="#C04040" stop-opacity="0.7" />
-      <stop offset="100%" stop-color="#C04040" stop-opacity="0" />
+    <linearGradient id="laneFade" gradientUnits="userSpaceOnUse" x1="700" y1="0" x2="1100" y2="0">
+      <stop offset="0%" stop-color="#D4D4D2" stop-opacity="0" />
+      <stop offset="100%" stop-color="#D4D4D2" stop-opacity="1" />
     </linearGradient>
+    <linearGradient id="laneMaskGrad" gradientUnits="userSpaceOnUse" x1="740" y1="0" x2="1080" y2="0">
+      <stop offset="0%" stop-color="#000000" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </linearGradient>
+    <mask id="laneMask" maskUnits="userSpaceOnUse" x="600" y="600" width="700" height="160">
+      <rect x="600" y="600" width="700" height="160" fill="url(#laneMaskGrad)" />
+    </mask>
 
     <!-- Soft Glow Filter for nodes and active data paths -->
     <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
@@ -98,194 +108,218 @@
     <!-- Subtle Dot Grid (Only visible on the right half) -->
     <rect x="0" y="0" width="1920" height="1080" fill="url(#dotGrid)" mask="url(#gridMask)" opacity="0.6" />
 
-    <!-- LONG HORIZONTAL TIES (Fading completely to the left, leaving center/left empty) -->
+    <!-- LONG HORIZONTAL TIES (fading out to the left) -->
     <g stroke-width="0.8">
-      <line x1="0" y1="580" x2="1050" y2="580" stroke="url(#fadeLeftFaint)" stroke-dasharray="4 16" />
-      <line x1="0" y1="380" x2="1320" y2="380" stroke="url(#fadeLeftFaint)" stroke-dasharray="2 8" />
-      <line x1="0" y1="880" x2="1220" y2="880" stroke="url(#fadeLeftFaint)" stroke-dasharray="8 24" />
-      <!-- Solid anchor lines fading out -->
-      <line x1="1150" y1="180" x2="650" y2="180" stroke="url(#fadeLeft)" />
-      <line x1="1320" y1="380" x2="800" y2="380" stroke="url(#fadeLeft)" />
-      <line x1="1050" y1="580" x2="500" y2="580" stroke="url(#fadeLeft)" stroke-width="1.2" />
-      <line x1="1220" y1="880" x2="600" y2="880" stroke="url(#fadeLeft)" />
-      <!-- Angled tie-ins -->
-      <line x1="1050" y1="580" x2="700" y2="350" stroke="url(#fadeLeft)" />
-      <line x1="1220" y1="880" x2="800" y2="1100" stroke="url(#fadeLeft)" />
+      <line x1="1100" y1="380" x2="620" y2="380" stroke="url(#fadeLeftFaint)" stroke-dasharray="2 8" />
+      <line x1="1220" y1="900" x2="560" y2="900" stroke="url(#fadeLeftFaint)" stroke-dasharray="8 24" />
     </g>
 
-    <!-- DISTRIBUTED SYSTEMS GEOMETRY (Main Network Mesh on the right side) -->
+    <!-- LEO SHELL: two orbits, satellites, inter-satellite links -->
+    <path d="M 673.0 394.2 A 1390 1390 0 0 1 1950.7 271.2" fill="none" stroke="url(#orbitFade)" stroke-width="1.3" />
+    <path d="M 750.1 428.5 A 1320 1320 0 0 1 1945.8 344.9" fill="none" stroke="url(#orbitFade)" stroke-width="0.9" stroke-dasharray="3 9" />
+
+    <!-- COVERAGE: beams from the satellites down to the ground nodes -->
     <g fill="#EBEBE9">
-      <polygon points="1320,380 1380,620 1620,280" opacity="0.4" />
-      <polygon points="1380,620 1680,550 1520,820" opacity="0.3" />
-      <polygon points="1150,180 1320,380 1450,120" opacity="0.2" />
-      <polygon points="1220,880 1380,620 1520,820" opacity="0.25" />
-      <polygon points="1620,280 1850,150 1680,550" opacity="0.2" />
+      <polygon points="1273,179 1290,680 1500,680" opacity="0.35" />
+      <polygon points="1527,173 1500,680 1735,520" opacity="0.5" />
+      <polygon points="1778,214 1735,476 1875,476" opacity="0.4" />
     </g>
-
-    <!-- Connection Edges (Clean Soft Grays) -->
     <g stroke="#D4D4D2" stroke-width="1.2">
-      <line x1="1150" y1="180" x2="1450" y2="120" />
-      <line x1="1150" y1="180" x2="1320" y2="380" />
-      <line x1="1450" y1="120" x2="1320" y2="380" />
-      <line x1="1450" y1="120" x2="1620" y2="280" />
-      <line x1="1320" y1="380" x2="1620" y2="280" />
-      <line x1="1620" y1="280" x2="1850" y2="150" />
-      <line x1="1450" y1="120" x2="1850" y2="150" />
-      <line x1="1320" y1="380" x2="1050" y2="580" />
-      <line x1="1320" y1="380" x2="1380" y2="620" />
-      <line x1="1050" y1="580" x2="1380" y2="620" />
-      <line x1="1620" y1="280" x2="1380" y2="620" />
-      <line x1="1620" y1="280" x2="1680" y2="550" />
-      <line x1="1380" y1="620" x2="1680" y2="550" />
-      <line x1="1850" y1="150" x2="1680" y2="550" />
-      <line x1="1850" y1="150" x2="1880" y2="480" />
-      <line x1="1680" y1="550" x2="1880" y2="480" />
-      <line x1="1050" y1="580" x2="1220" y2="880" />
-      <line x1="1380" y1="620" x2="1220" y2="880" />
-      <line x1="1380" y1="620" x2="1520" y2="820" />
-      <line x1="1220" y1="880" x2="1520" y2="820" />
-      <line x1="1680" y1="550" x2="1520" y2="820" />
-      <line x1="1680" y1="550" x2="1780" y2="800" />
-      <line x1="1880" y1="480" x2="1780" y2="800" />
-      <line x1="1520" y1="820" x2="1780" y2="800" />
-      <line x1="1220" y1="880" x2="1420" y2="1020" />
-      <line x1="1520" y1="820" x2="1420" y2="1020" />
-      <line x1="1780" y1="800" x2="1820" y2="1000" />
-      <line x1="1420" y1="1020" x2="1820" y2="1000" />
+      <line x1="1273" y1="179" x2="1500" y2="680" stroke-dasharray="6 8" />
+      <line x1="1273" y1="179" x2="1290" y2="680" />
+      <line x1="1778" y1="214" x2="1735" y2="476" />
+      <line x1="1778" y1="214" x2="1875" y2="476" />
+      <line x1="1500" y1="680" x2="1735" y2="520" />
+      <line x1="1610" y1="800" x2="1752" y2="745" stroke-dasharray="6 8" />
+      <line x1="1610" y1="800" x2="1750" y2="890" stroke-dasharray="6 8" />
     </g>
 
-    <!-- Detailed Academic Sub-Clusters (Small mesh systems) -->
-    <g stroke="#D4D4D2" stroke-width="0.8">
-      <polygon points="1420,90 1480,100 1460,150" fill="#EAEAEA" opacity="0.4" />
-      <line x1="1450" y1="120" x2="1420" y2="90" />
-      <line x1="1450" y1="120" x2="1480" y2="100" />
-      <line x1="1450" y1="120" x2="1460" y2="150" />
-      <line x1="1420" y1="90" x2="1480" y2="100" />
-      <line x1="1480" y1="100" x2="1460" y2="150" />
-      <line x1="1460" y1="150" x2="1420" y2="90" />
-      <circle cx="1420" cy="90" r="2" fill="#A0A0A0" stroke="none" />
-      <circle cx="1480" cy="100" r="1.5" fill="#A0A0A0" stroke="none" />
-      <circle cx="1460" cy="150" r="2" fill="#A0A0A0" stroke="none" />
-    </g>
-    <g stroke="#D4D4D2" stroke-width="0.8">
-      <line x1="1780" y1="800" x2="1810" y2="770" />
-      <line x1="1780" y1="800" x2="1750" y2="750" />
-      <line x1="1810" y1="770" x2="1750" y2="750" />
-      <line x1="1810" y1="770" x2="1850" y2="810" />
-      <circle cx="1810" cy="770" r="1.5" fill="#B0B0B0" stroke="none" />
-      <circle cx="1750" cy="750" r="2" fill="#B0B0B0" stroke="none" />
-      <circle cx="1850" cy="810" r="1.5" fill="#B0B0B0" stroke="none" />
+    <!-- COMPETING FLOW sharing the same bottleneck -->
+    <g>
+      <path d="M 1330 810 C 1420 810 1470 760 1500 680" fill="none" stroke="#B8B8B6" stroke-width="1.4" />
+      <rect x="-13" y="-5" width="26" height="10" rx="2" fill="#B4B4B2" transform="translate(1392,802) rotate(-12)" />
+      <rect x="-13" y="-5" width="26" height="10" rx="2" fill="#B4B4B2" transform="translate(1456,762) rotate(-46)" />
+      <circle cx="1330" cy="810" r="8" fill="#F7F7F5" stroke="#9A9A98" stroke-width="1.8" />
+      <circle cx="1330" cy="810" r="2.5" fill="#9A9A98" />
     </g>
 
-    <!-- AI DATA FLOWS (Organic glowing sweeping paths) -->
-    <path d="M 650,950 C 850,850 950,680 1050,580 C 1150,480 1250,650 1380,620 C 1510,590 1550,350 1620,280 C 1690,210 1750,180 1850,150" fill="none" stroke="url(#flowRed1)" stroke-width="2" filter="url(#glow)" />
-    <path d="M 650,950 C 850,850 950,680 1050,580 C 1150,480 1250,650 1380,620 C 1510,590 1550,350 1620,280 C 1690,210 1750,180 1850,150" fill="none" stroke="#C04040" stroke-width="1.2" stroke-dasharray="4 16" opacity="0.6" />
-    <path d="M 500,400 C 750,420 1000,320 1150,180 C 1250,80 1350,150 1450,120 C 1550,90 1750,100 1900,100" fill="none" stroke="url(#flowRed2)" stroke-width="1.5" filter="url(#subtleGlow)" />
-    <path d="M 900,1100 C 1050,980 1120,920 1220,880 C 1320,840 1450,920 1520,820 C 1590,720 1650,580 1680,550 C 1720,510 1800,490 1880,480" fill="none" stroke="url(#flowRed3)" stroke-width="1.5" filter="url(#glow)" />
-
-    <!-- DATA PACKETS (Thick glowing red segments directly on structural network lines) -->
-    <g stroke="#C04040" stroke-width="2.5" filter="url(#subtleGlow)">
-      <line x1="1344" y1="476" x2="1350" y2="500" />
-      <line x1="1560" y1="578" x2="1590" y2="571" />
-      <line x1="1101" y1="670" x2="1118" y2="700" />
-      <line x1="1712" y1="228" x2="1735" y2="215" />
+    <!-- SENDER: three priority classes waiting outside the connection -->
+    <g stroke="url(#laneFade)" stroke-width="1.2" fill="none">
+      <path d="M 700 640.01 L 1190 640" />
+      <path d="M 700 680.01 L 1262 680" />
+      <path d="M 700 720.01 L 1190 720" />
+    </g>
+    <g fill="none" stroke="#D0D0CE" stroke-width="1.3">
+      <path d="M 1190 640 C 1230 640 1240 662 1268 670" stroke="#C04040" opacity="0.75" />
+      <path d="M 1190 720 C 1230 720 1240 698 1268 690" />
+    </g>
+    <g mask="url(#laneMask)">
+      <rect x="1150" y="630.0" width="30" height="20" rx="3" fill="#C04040" opacity="0.95" stroke="none" />
+      <rect x="1070" y="630.0" width="30" height="20" rx="3" fill="#C04040" opacity="0.9" stroke="none" />
+      <rect x="930" y="630.0" width="30" height="20" rx="3" fill="#C04040" opacity="0.8" stroke="none" />
+      <rect x="1160" y="670.0" width="44" height="20" rx="3" fill="#D9A3A0" opacity="0.95" stroke="none" />
+      <rect x="1104" y="670.0" width="44" height="20" rx="3" fill="#D9A3A0" opacity="0.9" stroke="none" />
+      <rect x="990" y="670.0" width="44" height="20" rx="3" fill="#D9A3A0" opacity="0.85" stroke="none" />
+      <rect x="934" y="670.0" width="44" height="20" rx="3" fill="#D9A3A0" opacity="0.8" stroke="none" />
+      <rect x="820" y="670.0" width="44" height="20" rx="3" fill="#D9A3A0" opacity="0.7" stroke="none" />
+      <rect x="1118" y="710.0" width="64" height="20" rx="3" fill="#C4C4C2" opacity="0.95" stroke="none" />
+      <rect x="1046" y="710.0" width="64" height="20" rx="3" fill="#C4C4C2" opacity="0.95" stroke="none" />
+      <rect x="974" y="710.0" width="64" height="20" rx="3" fill="#C4C4C2" opacity="0.9" stroke="none" />
+      <rect x="902" y="710.0" width="64" height="20" rx="3" fill="#C4C4C2" opacity="0.9" stroke="none" />
+      <rect x="830" y="710.0" width="64" height="20" rx="3" fill="#C4C4C2" opacity="0.8" stroke="none" />
+      <rect x="758" y="710.0" width="64" height="20" rx="3" fill="#C4C4C2" opacity="0.8" stroke="none" />
     </g>
 
-    <!-- ABSTRACT GEOMETRIC ACCENTS -->
-    <g transform="translate(1680, 550)">
-      <circle cx="0" cy="0" r="30" fill="none" stroke="#D0D0D0" stroke-width="1" stroke-dasharray="10 20 50 15" transform="rotate(45)" />
-      <circle cx="0" cy="0" r="45" fill="none" stroke="#E4E4E2" stroke-width="0.8" stroke-dasharray="30 15 5 10" transform="rotate(-30)" />
-    </g>
-    <circle cx="1320" cy="380" r="28" fill="none" stroke="#D0D0CE" stroke-width="1" stroke-dasharray="5 15" />
-    <circle cx="1320" cy="380" r="40" fill="none" stroke="#D8D8D6" stroke-width="0.5" />
-    <circle cx="1520" cy="820" r="22" fill="none" stroke="#D8D8D8" stroke-width="1" stroke-dasharray="40 10 5 10" />
-
-    <!-- NODES -->
-    <g fill="#F7F7F5" stroke="#B0B0B0" stroke-width="1.5">
-      <circle cx="1150" cy="180" r="4.5" />
-      <circle cx="1450" cy="120" r="4.5" />
-      <circle cx="1850" cy="150" r="4" />
-      <circle cx="1050" cy="580" r="4.5" />
-      <circle cx="1880" cy="480" r="4" />
-      <circle cx="1220" cy="880" r="4.5" />
-      <circle cx="1780" cy="800" r="4.5" />
-      <circle cx="1420" cy="1020" r="4" />
-      <circle cx="1820" cy="1000" r="4" />
+    <!-- ONE CONNECTION: only a short run of data is committed ahead -->
+    <g>
+      <path d="M 1312 663 H 1484 M 1312 697 H 1484" stroke="#B8B8B6" stroke-width="1.3" fill="none" />
+      <rect x="1444" y="671.0" width="28" height="18" rx="3" fill="#C04040" opacity="1" stroke="none" />
+      <rect x="1410" y="671.0" width="28" height="18" rx="3" fill="#C04040" opacity="0.9" stroke="none" />
+      <rect x="1368" y="671.0" width="36" height="18" rx="3" fill="#D9A3A0" opacity="1" stroke="none" />
+      <path d="M 1366 640 V 632 H 1476 V 640" fill="none" stroke="#C04040" stroke-width="1.3" opacity="0.8" />
+      <path d="M 1366 720 V 728 H 1476 V 720" fill="none" stroke="#C04040" stroke-width="1.3" opacity="0.8" />
     </g>
 
-    <!-- Hub Nodes -->
-    <circle cx="1380" cy="620" r="8" fill="#F7F7F5" stroke="#C04040" stroke-width="2" filter="url(#subtleGlow)" />
-    <circle cx="1380" cy="620" r="3" fill="#C04040" />
-    <circle cx="1380" cy="620" r="18" fill="none" stroke="#C04040" stroke-width="0.5" opacity="0.6" />
-
-    <circle cx="1680" cy="550" r="5" fill="#C04040" filter="url(#subtleGlow)" stroke="none" />
-    <circle cx="1680" cy="550" r="14" fill="none" stroke="#C04040" stroke-width="1" opacity="0.4" />
-
-    <circle cx="1620" cy="280" r="6" fill="#F7F7F5" stroke="#A0A0A0" stroke-width="2" />
-    <circle cx="1620" cy="280" r="15" fill="none" stroke="#D0D0D0" stroke-width="1" />
-    <circle cx="1620" cy="280" r="2" fill="#A0A0A0" stroke="none" />
-
-    <circle cx="1520" cy="820" r="7" fill="#F7F7F5" stroke="#A0A0A0" stroke-width="1.5" />
-    <circle cx="1520" cy="820" r="3" fill="#C04040" stroke="none" />
-
-    <circle cx="1320" cy="380" r="5" fill="#B0B0B0" stroke="none" />
-    <circle cx="1320" cy="380" r="20" fill="none" stroke="#D4D4D2" stroke-width="1" stroke-dasharray="3 4" />
-
-    <!-- SCATTERED MICRO-DATA PARTICLES -->
-    <g fill="#C04040" opacity="0.75" stroke="none">
-      <circle cx="1250" cy="280" r="1.5" />
-      <circle cx="1480" cy="450" r="2" filter="url(#subtleGlow)" />
-      <circle cx="1720" cy="380" r="1.5" />
-      <circle cx="1580" cy="680" r="2" />
-      <circle cx="1300" cy="750" r="1.5" />
-      <circle cx="1650" cy="900" r="2.5" filter="url(#subtleGlow)" />
-      <circle cx="1120" cy="480" r="1.5" />
+    <!-- PATH CHOICE: urgent data over the satellite, the rest over the ground path -->
+    <path d="M 1500 680 C 1508 520 1500 320 1527 173 C 1590 290 1640 450 1735 520" fill="none" stroke="url(#flowRed)" stroke-width="2.6" filter="url(#glow)" />
+    <path d="M 1500 680 C 1508 520 1500 320 1527 173 C 1590 290 1640 450 1735 520" fill="none" stroke="#C04040" stroke-width="1.6" stroke-dasharray="4 14" opacity="0.6" />
+    <path d="M 1500 680 C 1515 750 1550 795 1610 800" fill="none" stroke="#B0B0B0" stroke-width="1.8" />
+    <g fill="#B4B4B2">
+      <rect x="-13" y="-5" width="26" height="10" rx="2" transform="translate(1535,754) rotate(50)" />
     </g>
-    <g fill="#A0A0A0" opacity="0.5" stroke="none">
-      <circle cx="1400" cy="250" r="1.5" />
-      <circle cx="1550" cy="180" r="1.5" />
-      <circle cx="1800" cy="350" r="2" />
-      <circle cx="1180" cy="720" r="1.5" />
-      <circle cx="1350" cy="950" r="2" />
-      <circle cx="1480" cy="600" r="1.5" />
+    <g fill="#C04040" filter="url(#subtleGlow)">
+      <rect x="-11" y="-5" width="22" height="10" rx="2" transform="translate(1504,470) rotate(-90)" />
+      <rect x="-11" y="-5" width="22" height="10" rx="2" transform="translate(1586,270) rotate(66)" />
+      <rect x="-11" y="-5" width="22" height="10" rx="2" transform="translate(1655,440) rotate(50)" />
     </g>
 
-    <!-- SOPHISTICATED UI/ACADEMIC ELEMENTS -->
-    <path d="M 1795 200 L 1805 200 M 1800 195 L 1800 205" stroke="#A0A0A0" stroke-width="1" fill="none" />
-    <path d="M 1195 300 L 1205 300 M 1200 295 L 1200 305" stroke="#A0A0A0" stroke-width="1" fill="none" />
-    <path d="M 1595 750 L 1605 750 M 1600 745 L 1600 755" stroke="#C04040" stroke-width="1" fill="none" opacity="0.8" />
-    <path d="M 1120 780 L 1130 780 M 1125 775 L 1125 785" stroke="#C04040" stroke-width="0.8" fill="none" opacity="0.6" />
-
-    <path d="M 1605 265 L 1600 265 L 1600 270 M 1635 265 L 1640 265 L 1640 270 M 1605 295 L 1600 295 L 1600 290 M 1635 295 L 1640 295 L 1640 290" fill="none" stroke="#B0B0B0" stroke-width="1" />
-    <path d="M 1205 865 L 1200 865 L 1200 870 M 1235 865 L 1240 865 L 1240 870 M 1205 895 L 1200 895 L 1200 890 M 1235 895 L 1240 895 L 1240 890" fill="none" stroke="#B0B0B0" stroke-width="1" opacity="0.7" />
-
-    <g transform="translate(1700, 950)" opacity="0.45">
-      <line x1="0" y1="0" x2="140" y2="0" stroke="#B0B0B0" stroke-width="1" />
-      <line x1="0" y1="0" x2="0" y2="-30" stroke="#B0B0B0" stroke-width="1" />
-      <polyline points="0,-10 20,-15 40,-5 60,-25 80,-20 100,-35 120,-30 140,-45" fill="none" stroke="#C04040" stroke-width="1.2" stroke-linejoin="round" />
-      <g stroke="#A0A0A0" stroke-width="2" stroke-dasharray="2 4 6 2 8 4" opacity="0.5">
-        <line x1="10" y1="10" x2="130" y2="10" />
-        <line x1="10" y1="16" x2="90" y2="16" />
+    <!-- SATELLITES -->
+    <g>
+      <g transform="translate(1023.6,230.7) rotate(-17) scale(1)" stroke="#A0A0A0" stroke-width="1.6" fill="#F7F7F5">
+        <rect x="-40" y="-8" width="28" height="16" />
+        <path d="M -30.7 -8 V 8 M -21.4 -8 V 8" fill="none" stroke-width="0.9" />
+        <line x1="-7" y1="0" x2="-12" y2="0" />
+        <rect x="12" y="-8" width="28" height="16" />
+        <path d="M 21.3 -8 V 8 M 30.6 -8 V 8" fill="none" stroke-width="0.9" />
+        <line x1="7" y1="0" x2="12" y2="0" />
+        <rect x="-7" y="-10" width="14" height="20" />
+        <circle cx="0" cy="0" r="2.6" fill="#A0A0A0" stroke="none" />
+      </g>
+      <g transform="translate(1272.6,178.9) rotate(-6.5) scale(1)" stroke="#A0A0A0" stroke-width="1.6" fill="#F7F7F5">
+        <rect x="-40" y="-8" width="28" height="16" />
+        <path d="M -30.7 -8 V 8 M -21.4 -8 V 8" fill="none" stroke-width="0.9" />
+        <line x1="-7" y1="0" x2="-12" y2="0" />
+        <rect x="12" y="-8" width="28" height="16" />
+        <path d="M 21.3 -8 V 8 M 30.6 -8 V 8" fill="none" stroke-width="0.9" />
+        <line x1="7" y1="0" x2="12" y2="0" />
+        <rect x="-7" y="-10" width="14" height="20" />
+        <circle cx="0" cy="0" r="2.6" fill="#A0A0A0" stroke="none" />
+      </g>
+      <g transform="translate(1527.0,173.4) rotate(4) scale(1.15)" stroke="#C04040" stroke-width="1.6" fill="#F7F7F5">
+        <rect x="-40" y="-8" width="28" height="16" />
+        <path d="M -30.7 -8 V 8 M -21.4 -8 V 8" fill="none" stroke-width="0.9" />
+        <line x1="-7" y1="0" x2="-12" y2="0" />
+        <rect x="12" y="-8" width="28" height="16" />
+        <path d="M 21.3 -8 V 8 M 30.6 -8 V 8" fill="none" stroke-width="0.9" />
+        <line x1="7" y1="0" x2="12" y2="0" />
+        <rect x="-7" y="-10" width="14" height="20" />
+        <circle cx="0" cy="0" r="2.6" fill="#C04040" stroke="none" />
+      </g>
+      <g transform="translate(1778.0,214.3) rotate(14.5) scale(1)" stroke="#A0A0A0" stroke-width="1.6" fill="#F7F7F5">
+        <rect x="-40" y="-8" width="28" height="16" />
+        <path d="M -30.7 -8 V 8 M -21.4 -8 V 8" fill="none" stroke-width="0.9" />
+        <line x1="-7" y1="0" x2="-12" y2="0" />
+        <rect x="12" y="-8" width="28" height="16" />
+        <path d="M 21.3 -8 V 8 M 30.6 -8 V 8" fill="none" stroke-width="0.9" />
+        <line x1="7" y1="0" x2="12" y2="0" />
+        <rect x="-7" y="-10" width="14" height="20" />
+        <circle cx="0" cy="0" r="2.6" fill="#A0A0A0" stroke="none" />
       </g>
     </g>
-    
-    <g transform="translate(1820, 80)" opacity="0.3">
-      <rect x="0" y="0" width="4" height="4" fill="#C04040" />
-      <rect x="6" y="0" width="12" height="4" fill="#A0A0A0" />
-      <rect x="20" y="0" width="4" height="4" fill="#A0A0A0" />
-      <rect x="0" y="6" width="18" height="4" fill="#A0A0A0" />
-      <rect x="20" y="6" width="8" height="4" fill="#C04040" />
+    <circle cx="1527" cy="173" r="58" fill="none" stroke="#C04040" stroke-width="0.9" opacity="0.4" stroke-dasharray="10 8" />
+
+    <!-- CONDUCTOR -->
+    <circle cx="1290" cy="680" r="20" fill="#F7F7F5" stroke="#C04040" stroke-width="2.4" filter="url(#subtleGlow)" />
+    <circle cx="1290" cy="680" r="7" fill="#C04040" />
+    <circle cx="1290" cy="680" r="34" fill="none" stroke="#C04040" stroke-width="0.8" opacity="0.5" />
+    <circle cx="1290" cy="680" r="46" fill="none" stroke="#D0D0D0" stroke-width="1" stroke-dasharray="10 20 50 15" />
+
+    <!-- GATEWAY -->
+    <circle cx="1500" cy="680" r="11" fill="#F7F7F5" stroke="#8E8E8C" stroke-width="2" />
+    <circle cx="1500" cy="680" r="4" fill="#8E8E8C" />
+
+    <!-- WI-FI ACCESS POINT -->
+    <g fill="none" stroke="#9A9A98" stroke-width="2" stroke-linecap="round" transform="translate(1610,800)">
+      <path d="M -13 -20 A 24 24 0 0 1 13 -20" />
+      <path d="M -23 -34 A 41 41 0 0 1 23 -34" opacity="0.75" />
+      <path d="M -33 -48 A 58 58 0 0 1 33 -48" opacity="0.5" />
+      <circle cx="0" cy="0" r="7" fill="#F7F7F5" />
+      <circle cx="0" cy="0" r="2.5" fill="#9A9A98" stroke="none" />
+    </g>
+
+    <!-- REAL-TIME VIDEO: a player, its groups of pictures and a jump -->
+    <g transform="translate(1805,520)">
+      <rect x="-70" y="-44" width="140" height="84" rx="7" fill="#F7F7F5" stroke="#C04040" stroke-width="2.4" filter="url(#subtleGlow)" />
+      <path d="M -12 -20 L 20 -2 L -12 16 Z" fill="#C04040" />
+      <g stroke="none">
+        <rect x="-70" y="56" width="30" height="10" rx="2" fill="#C04040" />
+        <rect x="-36" y="56" width="30" height="10" rx="2" fill="#D9A3A0" />
+        <rect x="-2" y="56" width="30" height="10" rx="2" fill="#D0D0CE" />
+        <rect x="32" y="56" width="38" height="10" rx="2" fill="#C04040" />
+      </g>
+      <path d="M -40 74 C -20 96 24 96 46 76 M 46 76 L 35 79 M 46 76 L 44 87" fill="none" stroke="#C04040" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+
+    <!-- ROBOTICS: an arm driven over the wireless link -->
+    <g transform="translate(1800,725)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M -40 46 H 6" stroke="#8E8E8C" stroke-width="5" />
+      <path d="M -17 44 V 24 L -30 -14 L 16 -32 L 38 -12" fill="none" stroke="#A8A8A6" stroke-width="6" />
+      <path d="M 38 -12 L 32 6 M 38 -12 L 54 -4 M 32 6 L 37 13 M 54 -4 L 52 6" fill="none" stroke="#8E8E8C" stroke-width="3" />
+      <g fill="#F7F7F5" stroke="#8E8E8C" stroke-width="2"><circle cx="-17" cy="24" r="6.5" /><circle cx="-30" cy="-14" r="6.5" /><circle cx="16" cy="-32" r="6.5" /></g>
+      <circle cx="38" cy="-12" r="5" fill="#C04040" />
+    </g>
+
+    <!-- NETWORKED AI: accelerator with a small model inside -->
+    <g transform="translate(1800,905)">
+      <path d="M -20 -36 V -48 M 0 -36 V -48 M 20 -36 V -48 M -20 36 V 48 M 0 36 V 48 M 20 36 V 48 M -36 -20 H -48 M -36 0 H -48 M -36 20 H -48 M 36 -20 H 48 M 36 0 H 48 M 36 20 H 48" stroke="#A0A0A0" stroke-width="2" fill="none" />
+      <rect x="-36" y="-36" width="72" height="72" rx="6" fill="#F7F7F5" stroke="#8E8E8C" stroke-width="2" />
+      <path d="M -18 -14 L 2 -18 M -18 -14 L 2 0 M -18 -14 L 2 18 M -18 14 L 2 -18 M -18 14 L 2 0 M -18 14 L 2 18 M 2 -18 L 20 0 M 2 0 L 20 0 M 2 18 L 20 0" stroke="#C8C8C6" stroke-width="1.1" />
+      <g fill="#8E8E8C"><circle cx="-18" cy="-14" r="3.6" /><circle cx="-18" cy="14" r="3.6" /><circle cx="2" cy="-18" r="3.6" /><circle cx="2" cy="0" r="3.6" /><circle cx="2" cy="18" r="3.6" /></g>
+      <circle cx="20" cy="0" r="4.6" fill="#C04040" />
+    </g>
+
+    <!-- SMALL PLOTS: useful updates against committed data; delay bound between arrival and service curves -->
+    <g transform="translate(1110, 985)" opacity="0.8">
+      <path d="M 0 -80 V 0 H 150" stroke="#B0B0B0" stroke-width="1.4" fill="none" />
+      <path d="M 0 -64 H 150 M 0 -32 H 150" stroke="#DCDCDA" stroke-width="0.8" stroke-dasharray="3 6" />
+      <path d="M 8 -66 C 40 -65 52 -62 70 -41 S 102 -8 142 -5" fill="none" stroke="#C04040" stroke-width="2.2" />
+      <circle cx="28" cy="-65" r="4.2" fill="#C04040" />
+      <circle cx="132" cy="-5.6" r="4.2" fill="#F7F7F5" stroke="#C04040" stroke-width="1.6" />
+    </g>
+    <g transform="translate(1330, 985)" opacity="0.8">
+      <path d="M 0 -80 V 0 H 150" stroke="#B0B0B0" stroke-width="1.4" fill="none" />
+      <path d="M 0 -20 H 22 V -34 H 48 V -48 H 74 V -62 H 100 V -76 H 120" fill="none" stroke="#9A9A98" stroke-width="1.8" />
+      <path d="M 0 0 H 40 L 144 -72" fill="none" stroke="#C04040" stroke-width="2.2" />
+      <path d="M 50 -41 H 97 M 50 -47 V -35 M 97 -47 V -35" fill="none" stroke="#222222" stroke-width="1.6" />
+    </g>
+
+    <!-- SCATTERED MARKS -->
+    <g stroke-width="1" fill="none">
+      <path d="M 1235 440 H 1245 M 1240 435 V 445" stroke="#A0A0A0" />
+      <path d="M 1650 640 H 1660 M 1655 635 V 645" stroke="#C04040" opacity="0.8" />
+      <path d="M 1395 440 H 1405 M 1400 435 V 445" stroke="#C04040" opacity="0.6" />
     </g>
 
     <!-- ACADEMIC/PERSONAL LOGO (Referenced externally from directory) -->
-    <image href="favicon-light.svg" x="90" y="250" width="160" height="160" />
+    <image href="favicon-light.svg" x="90" y="222" width="160" height="160" />
 
     <!-- TYPOGRAPHY / TEXT OVERLAYS (Left Center & Bottom) -->
     
     <!-- Main Name & Subtitle -->
-    <g transform="translate(100, 520)">
+    <g transform="translate(100, 492)">
       <text class="main-title" x="0" y="0">Syed Muhammad Aqdas Rizvi</text>
-      <text class="subtitle" x="5" y="45">Computer Science Researcher | Systems, Networks, HCI &amp; AI</text>
+      <text class="subtitle" x="5" y="45">Computer Science Researcher | Transport Protocols &amp; Network Scheduling</text>
+      <text class="scope" x="5" y="80">LEO Satellite &amp; Wireless Networks, Real-Time Video, Networked AI &amp; Robotics</text>
     </g>
 
     <!-- Footer Links & Identifiers -->
@@ -297,15 +331,36 @@
 
       <line x1="170" y1="-18" x2="170" y2="4" stroke="#D4D4D2" stroke-width="1.5" />
 
+      <!-- One handle shared by GitHub, LinkedIn and WeChat (icons: Font Awesome Free, CC BY 4.0) -->
+      <!-- github -->
+      <a href="https://github.com/smarizvi110" target="_blank">
+        <g transform="translate(187, -17) scale(0.04)" fill="#666666">
+          <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
+        </g>
+      </a>
+      <!-- linkedin -->
+      <a href="https://www.linkedin.com/in/smarizvi110" target="_blank">
+        <g transform="translate(218, -17) scale(0.04)" fill="#666666">
+          <path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/>
+        </g>
+      </a>
+      <!-- weixin -->
+      <g transform="translate(247, -17) scale(0.04)" fill="#666666">
+          <path d="M385.2 167.6c6.4 0 12.6.3 18.8 1.1C387.4 90.3 303.3 32 207.7 32 100.5 32 13 104.8 13 197.4c0 53.4 29.3 97.5 77.9 131.6l-19.3 58.6 68-34.1c24.4 4.8 43.8 9.7 68.2 9.7 6.2 0 12.1-.3 18.3-.8-4-12.9-6.2-26.6-6.2-40.8-.1-84.9 72.9-154 165.3-154zm-104.5-52.9c14.5 0 24.2 9.7 24.2 24.4 0 14.5-9.7 24.2-24.2 24.2-14.8 0-29.3-9.7-29.3-24.2.1-14.7 14.6-24.4 29.3-24.4zm-136.4 48.6c-14.5 0-29.3-9.7-29.3-24.2 0-14.8 14.8-24.4 29.3-24.4 14.8 0 24.4 9.7 24.4 24.4 0 14.6-9.6 24.2-24.4 24.2zM563 319.4c0-77.9-77.9-141.3-165.4-141.3-92.7 0-165.4 63.4-165.4 141.3S305 460.7 397.6 460.7c19.3 0 38.9-5.1 58.6-9.9l53.4 29.3-14.8-48.6C534 402.1 563 363.2 563 319.4zm-219.1-24.5c-9.7 0-19.3-9.7-19.3-19.6 0-9.7 9.7-19.3 19.3-19.3 14.8 0 24.4 9.7 24.4 19.3 0 10-9.7 19.6-24.4 19.6zm107.1 0c-9.7 0-19.3-9.7-19.3-19.6 0-9.7 9.7-19.3 19.3-19.3 14.5 0 24.4 9.7 24.4 19.3.1 10-9.9 19.6-24.4 19.6z"/>
+        </g>
+      <text class="footer-text" x="279" y="0">@smarizvi110</text>
+
+      <line x1="422" y1="-18" x2="422" y2="4" stroke="#D4D4D2" stroke-width="1.5" />
+
       <!-- ORCID icon + ID link -->
       <a href="https://orcid.org/0009-0004-1491-4839" target="_blank">
 
         <!-- ORCID Icon (Soft Gray to perfectly match bottom corner aesthetics) -->
-        <g transform="translate(185, -17) scale(0.04)" fill="#666666">
+        <g transform="translate(438, -17) scale(0.04)" fill="#666666">
           <path d="M294.7 188.2l-45.9 0 0 153.8 47.5 0c67.6 0 83.1-51.3 83.1-76.9 0-41.6-26.5-76.9-84.7-76.9zM256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM175.2 368.8l-29.8 0 0-207.5 29.8 0 0 207.5zM160.3 98.5a19.6 19.6 0 1 1 0 39.2 19.6 19.6 0 1 1 0-39.2zM300 369l-81 0 0-207.7 80.6 0c76.7 0 110.4 54.8 110.4 103.9 0 53.3-41.7 103.9-110 103.9z"/>
         </g>
 
-        <text class="footer-text" x="215" y="0">0009-0004-1491-4839</text>
+        <text class="footer-text" x="468" y="0">0009-0004-1491-4839</text>
       </a>
     </g>
   </g>
